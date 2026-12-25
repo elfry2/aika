@@ -1,0 +1,27 @@
+body, html {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 600px;
+}
+
+#input-area {
+    display: flex;
+    gap: 2em;
+}
+
+#send-button {
+    flex-grow: 0;
+}
+
+#message-text-input {
+    flex-grow: 1;
+}
+
+#input-form {
+    position: fixed;
+    bottom: 0;
+    padding: 1em 0;
+}

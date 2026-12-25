@@ -1,0 +1,28 @@
+{
+  "name": "aika",
+  "version": "1.0.0",
+  "description": "My digital companion",
+  "homepage": "https://github.com/elfry2/aika#readme",
+  "bugs": {
+    "url": "https://github.com/elfry2/aika/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elfry2/aika.git"
+  },
+  "license": "MIT",
+  "author": "Elfry",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "sentence-similarity": "^3.1.0",
+    "similarity-score": "^1.0.0"
+  }
+}
