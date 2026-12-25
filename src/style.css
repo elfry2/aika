@@ -7,21 +7,13 @@ body, html {
     max-width: 600px;
 }
 
-#input-area {
-    display: flex;
-    gap: 2em;
-}
-
-#send-button {
-    flex-grow: 0;
-}
-
-#message-text-input {
-    flex-grow: 1;
-}
-
 #input-form {
     position: fixed;
+    width: 100%;
     bottom: 0;
     padding: 1em 0;
+}
+
+.spacer {
+    height: 100px;
 }

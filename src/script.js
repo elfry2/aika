@@ -22,7 +22,11 @@ inputForm.addEventListener('submit', function(event) {
 
     appendChat(userName, messageTextInput.value);
 
+    appendChat(aikaName, beyond.aika.reply(messageTextInput.value));
+
     messageTextInput.value = '';
 
-    appendChat(aikaName, beyond.aika.reply(messageTextInput.value));
+    window.scrollTo(0, document.body.scrollHeight);
+
+    messageTextInput.focus();
 })
