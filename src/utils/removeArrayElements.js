@@ -1,8 +1,9 @@
 function removeArrayElements(array, elementsToRemove) {
-    elementsToRemove = new Set(elementsToRemove);
+    const elementsToRemoveSet = new Set(elementsToRemove);
 
+    console.log(elementsToRemove);
     return array.filter(function (element) {
-        return !elementsToRemove.has(element);
+        return !elementsToRemoveSet.has(element);
     });
 }
 
