@@ -63,7 +63,7 @@ for (let i = 0; i < greetingsFileContentLines.length; i++) {
         topicsToRaise: splittedLine[3].split(',,'),
         requiredFlags: requiredFlags,
         flagsToRaise: splittedLine[5].split(',,'),
-        flagsToRemove: splittedLine[6].split(',,'),
+        flagstoLower: splittedLine[6].split(',,'),
         minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
         affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
     };
@@ -114,7 +114,7 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
         topicsToRaise: splittedLine[3].split(',,'),
         requiredFlags: requiredFlags,
         flagsToRaise: splittedLine[5].split(',,'),
-        flagsToRemove: splittedLine[6].split(',,'),
+        flagstoLower: splittedLine[6].split(',,'),
         minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
         affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
     };
@@ -179,7 +179,7 @@ function greet() {
                 getState().activeFlags,
                 selectedGreeting.flagsToRaise,
             ),
-            selectedGreeting.flagsToRemove
+            selectedGreeting.flagstoLower
         ),
         affectionPoints: getState().affectionPoints
             += affectionPointsToIncrement,
@@ -265,7 +265,7 @@ function reply(message) {
                 getState().activeFlags,
                 selectedGreeting.flagsToRaise,
             ),
-            selectedGreeting.flagsToRemove
+            selectedGreeting.flagstoLower
         ),
         affectionPoints: getState().affectionPoints
             += affectionPointsToIncrement,
