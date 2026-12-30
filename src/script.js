@@ -2,6 +2,7 @@ const chatHistory = document.getElementById('chat-history');
 const messageTextInput = document.getElementById('message-text-input');
 const sendButton = document.getElementById('send-button');
 const inputForm = document.getElementById('input-form');
+const somethingWentWrong = document.getElementById('something-went-wrong');
 const aikaName = beyond.config.aikaName;
 const userName = beyond.config.userName;
 
@@ -10,12 +11,6 @@ function appendChat(senderName, message) {
 
     chatHistory.innerHTML += element;
 }
-
-window.addEventListener('load', function(event) {
-    document.title = beyond.config.appName;
-    
-    appendChat(aikaName, beyond.aika.greet());
-});
 
 inputForm.addEventListener('submit', function(event) {
     event.preventDefault();
@@ -29,4 +24,13 @@ inputForm.addEventListener('submit', function(event) {
     window.scrollTo(0, document.body.scrollHeight);
 
     messageTextInput.focus();
-})
+});
+
+
+window.addEventListener('load', function(event) {
+    document.title = beyond.config.appName;
+    
+    appendChat(aikaName, beyond.aika.greet());
+
+    somethingWentWrong.style.display = 'none';
+});
