@@ -1,6 +1,8 @@
 {
-	"isFirstTime": true,
-	"affectionPoints": 0,
-	"raisedTopics": [],
+	"isFirstTime": false,
+	"affectionPoints": 11,
+	"raisedTopics": [
+		""
+	],
 	"raisedFlags": []
 }
