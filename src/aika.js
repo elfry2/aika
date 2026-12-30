@@ -167,7 +167,7 @@ function greet() {
         });
 
         if (
-            greetings.minimumRequiredAffectionPoints !== null
+            greeting.minimumRequiredAffectionPoints !== null
             && (
                 greeting.minimumRequiredAffectionPoints
                 > state.affectionPoints

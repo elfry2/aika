@@ -1,9 +1,12 @@
 {
 	"isFirstTime": false,
-	"affectionPoints": -94,
+	"affectionPoints": -86,
 	"raisedTopics": [
-		"favourite food",
-		"sate kacang"
+		""
 	],
-	"raisedFlags": []
+	"raisedFlags": [
+		"dev",
+		"testFlag1",
+		"testFlag2"
+	]
 }
