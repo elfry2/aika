@@ -1,11 +1,6 @@
 {
-	"isFirstTime": false,
-	"affectionPoints": -2000000000076,
-	"raisedTopics": [
-		"night"
-	],
-	"raisedFlags": [
-		"testFlag1",
-		"testFlag2"
-	]
+	"isFirstTime": true,
+	"affectionPoints": 0,
+	"raisedTopics": [],
+	"raisedFlags": []
 }
