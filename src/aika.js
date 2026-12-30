@@ -129,8 +129,6 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
         affectionPointsToIncrement: affectionPointsToIncrement,
     };
 
-    console.log(dialogue)
-
     dialogues.push(dialogue);
 }
 
