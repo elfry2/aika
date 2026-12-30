@@ -60,9 +60,9 @@ for (let i = 0; i < greetingsFileContentLines.length; i++) {
         line: splittedLine[0],
         isForFirstTime: !!parseInt(splittedLine[1]),
         requiredTopics: requiredTopics,
-        topicsToTrigger: splittedLine[3].split(',,'),
+        topicsToRaise: splittedLine[3].split(',,'),
         requiredFlags: requiredFlags,
-        flagsToTrigger: splittedLine[5].split(',,'),
+        flagsToRaise: splittedLine[5].split(',,'),
         flagsToRemove: splittedLine[6].split(',,'),
         minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
         affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
@@ -111,9 +111,9 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
         userMessage: splittedLine[0],
         aikaReply: splittedLine[1],
         requiredTopics: requiredTopics,
-        topicsToTrigger: splittedLine[3].split(',,'),
+        topicsToRaise: splittedLine[3].split(',,'),
         requiredFlags: requiredFlags,
-        flagsToTrigger: splittedLine[5].split(',,'),
+        flagsToRaise: splittedLine[5].split(',,'),
         flagsToRemove: splittedLine[6].split(',,'),
         minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
         affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
@@ -173,11 +173,11 @@ function greet() {
     setState({
         ...getState(),
         isFirstTime: false,
-        activeTopics: selectedGreeting.topicsToTrigger,
+        activeTopics: selectedGreeting.topicsToRaise,
         activeFlags: removeArrayElements(
             addArrayElements(
                 getState().activeFlags,
-                selectedGreeting.flagsToTrigger,
+                selectedGreeting.flagsToRaise,
             ),
             selectedGreeting.flagsToRemove
         ),
@@ -259,11 +259,11 @@ function reply(message) {
 
     setState({
         ...getState(),
-        activeTopics: selectedGreeting.topicsToTrigger,
+        activeTopics: selectedGreeting.topicsToRaise,
         activeFlags: removeArrayElements(
             addArrayElements(
                 getState().activeFlags,
-                selectedGreeting.flagsToTrigger,
+                selectedGreeting.flagsToRaise,
             ),
             selectedGreeting.flagsToRemove
         ),
