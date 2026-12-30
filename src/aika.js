@@ -144,13 +144,13 @@ function greet() {
         let isAllowed = true;
 
         greeting.requiredTopics.forEach(function (topic) {
-            if (!getState().activeTopics.includes(topic)) {
+            if (!getState().raisedTopics.includes(topic)) {
                 isAllowed = false;
             }
         });
 
         greeting.requiredFlags.forEach(function (flag) {
-            if (!getState().activeFlags.includes(flag)) {
+            if (!getState().raisedFlags.includes(flag)) {
                 isAllowed = false;
             }
         });
@@ -173,10 +173,10 @@ function greet() {
     setState({
         ...getState(),
         isFirstTime: false,
-        activeTopics: selectedGreeting.topicsToRaise,
-        activeFlags: removeArrayElements(
+        raisedTopics: selectedGreeting.topicsToRaise,
+        raisedFlags: removeArrayElements(
             addArrayElements(
-                getState().activeFlags,
+                getState().raisedFlags,
                 selectedGreeting.flagsToRaise,
             ),
             selectedGreeting.flagstoLower
@@ -200,13 +200,13 @@ function reply(message) {
         let isAllowed = true;
 
         dialogue.requiredTopics.forEach(function (topic) {
-            if (!getState().activeTopics.includes(topic)) {
+            if (!getState().raisedTopics.includes(topic)) {
                 isAllowed = false;
             }
         });
 
         dialogue.requiredFlags.forEach(function (flag) {
-            if (!getState().activeFlags.includes(flag)) {
+            if (!getState().raisedFlags.includes(flag)) {
                 isAllowed = false;
             }
         });
@@ -259,10 +259,10 @@ function reply(message) {
 
     setState({
         ...getState(),
-        activeTopics: selectedGreeting.topicsToRaise,
-        activeFlags: removeArrayElements(
+        raisedTopics: selectedGreeting.topicsToRaise,
+        raisedFlags: removeArrayElements(
             addArrayElements(
-                getState().activeFlags,
+                getState().raisedFlags,
                 selectedGreeting.flagsToRaise,
             ),
             selectedGreeting.flagstoLower
