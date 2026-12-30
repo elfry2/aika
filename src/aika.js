@@ -119,7 +119,7 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
         affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
     };
 
-    dialogues.push(greeting);
+    dialogues.push(dialogue);
 }
 
 function getRandomIntegerBetween(min, max) {
@@ -167,7 +167,7 @@ function greet() {
     });
 
     const selectedGreeting = filteredGreetings[
-        getRandomIntegerBetween(0, returningGreetings.length - 1)
+        getRandomIntegerBetween(0, filteredGreetings.length - 1)
     ];
 
     setState({
