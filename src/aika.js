@@ -4,13 +4,18 @@ const similarityScore = require('similarity-score');
 const replaceVariables = require('./utils/replaceVariables');
 const restoreVariables = require('./utils/restoreVariables');
 const config = JSON.parse(fs.readFileSync('./src/config.json'), 'utf8');
+const getState = require('./utils/getState');
+const setState = require('./utils/setState');
+const removeArrayElements = require('./utils/removeArrayElements');
+const addArrayElements = require('./utils/addArrayElements');
+
+let state = getState();
 
 let greetingsFileContent = '';
 let dialoguesFileContent = '';
 let firstTimeGreetings = [];
 let returningGreetings = [];
 let dialogues = [];
-let activeTopics = [];
 
 const newLineRegEx = /\r?\n/;
 
@@ -32,17 +37,38 @@ for (let i = 0; i < greetingsFileContentLines.length; i++) {
 
     const splittedLine = line.split(';;');
 
-    if (splittedLine.length != 3) {
+    if (splittedLine.length != 9) {
         throw Error('Malformed greeting found in line ' + (i + 1));
     }
 
+    const requiredTopics = (splittedLine[2].split(',,')[0] == '')
+        ? []
+        : splittedLine[2].split(',,')
+        ;
+
+    const requiredFlags = (splittedLine[4].split(',,')[0] == '')
+        ? []
+        : splittedLine[4].split(',,')
+        ;
+
+    const minimumRequiredAffectionPoints = (splittedLine[7].split(',,')[0] == '')
+        ? 0.0
+        : splittedLine[7].split(',,')
+        ;
+
     const greeting = {
         line: splittedLine[0],
-        isForFirstTime: splittedLine[1],
-        topicsToTrigger: splittedLine[2].split(',,'),
+        isForFirstTime: !!parseInt(splittedLine[1]),
+        requiredTopics: requiredTopics,
+        topicsToTrigger: splittedLine[3].split(',,'),
+        requiredFlags: requiredFlags,
+        flagsToTrigger: splittedLine[5].split(',,'),
+        flagsToRemove: splittedLine[6].split(',,'),
+        minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
+        affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
     };
 
-    if (greeting.isForFirstTime == '1') {
+    if (greeting.isForFirstTime) {
         firstTimeGreetings.push(greeting);
         continue;
     }
@@ -62,7 +88,7 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
 
     const splittedLine = line.split(';;');
 
-    if (splittedLine.length != 4) {
+    if (splittedLine.length != 9) {
         throw Error('Malformed dialogue found in line ' + (i + 1));
     }
 
@@ -71,15 +97,29 @@ for (let i = 0; i < dialoguesFileContentLines.length; i++) {
         : splittedLine[2].split(',,')
         ;
 
+    const requiredFlags = (splittedLine[4].split(',,')[0] == '')
+        ? []
+        : splittedLine[4].split(',,')
+        ;
+
+    const minimumRequiredAffectionPoints = (splittedLine[7].split(',,')[0] == '')
+        ? 0.0
+        : splittedLine[7].split(',,')
+        ;
 
     const dialogue = {
         userMessage: splittedLine[0],
         aikaReply: splittedLine[1],
         requiredTopics: requiredTopics,
         topicsToTrigger: splittedLine[3].split(',,'),
+        requiredFlags: requiredFlags,
+        flagsToTrigger: splittedLine[5].split(',,'),
+        flagsToRemove: splittedLine[6].split(',,'),
+        minimumRequiredAffectionPoints: minimumRequiredAffectionPoints,
+        affectionPointsToIncrement: parseFloat(splittedLine[8].split(',,')),
     };
 
-    dialogues.push(dialogue);
+    dialogues.push(greeting);
 }
 
 function getRandomIntegerBetween(min, max) {
@@ -94,20 +134,56 @@ function getRandomIntegerBetween(min, max) {
 }
 
 function greet() {
-    let selectedGreeting = firstTimeGreetings[
-        getRandomIntegerBetween(0, firstTimeGreetings.length - 1)
+
+    const greetings = getState().isFirstTime
+        ? firstTimeGreetings
+        : returningGreetings
+        ;
+
+    const filteredGreetings = greetings.filter(function (greeting) {
+        let isAllowed = true;
+
+        greeting.requiredTopics.forEach(function (topic) {
+            if (!getState().activeTopics.includes(topic)) {
+                isAllowed = false;
+            }
+        });
+
+        greeting.requiredFlags.forEach(function (flag) {
+            if (!getState().activeFlags.includes(flag)) {
+                isAllowed = false;
+            }
+        });
+
+
+        if (
+            greeting.minimumRequiredAffectionPoints
+            > getState().affectionPoints
+        ) {
+            isAllowed = false;
+        }
+
+        return isAllowed;
+    });
+
+    const selectedGreeting = filteredGreetings[
+        getRandomIntegerBetween(0, returningGreetings.length - 1)
     ];
 
-    if (fs.existsSync('notFirstTime')) {
-        selectedGreeting
-            = returningGreetings[
-            getRandomIntegerBetween(0, returningGreetings.length - 1)
-            ];
-    }
-
-    activeTopics = selectedGreeting.topicsToTrigger;
-
-    fs.writeFileSync('notFirstTime', '');
+    setState({
+        ...getState(),
+        isFirstTime: false,
+        activeTopics: selectedGreeting.topicsToTrigger,
+        activeFlags: removeArrayElements(
+            addArrayElements(
+                getState().activeFlags,
+                selectedGreeting.flagsToTrigger,
+            ),
+            selectedGreeting.flagsToRemove
+        ),
+        affectionPoints: getState().affectionPoints
+            += affectionPointsToIncrement,
+    });
 
     return replaceVariables(selectedGreeting.line);
 }
@@ -124,10 +200,23 @@ function reply(message) {
         let isAllowed = true;
 
         dialogue.requiredTopics.forEach(function (topic) {
-            if (!activeTopics.includes(topic)) {
+            if (!getState().activeTopics.includes(topic)) {
                 isAllowed = false;
             }
         });
+
+        dialogue.requiredFlags.forEach(function (flag) {
+            if (!getState().activeFlags.includes(flag)) {
+                isAllowed = false;
+            }
+        });
+
+        if (
+            dialogue.minimumRequiredAffectionPoints
+            > getState().affectionPoints
+        ) {
+            isAllowed = false;
+        }
 
         return isAllowed;
     });
@@ -168,7 +257,20 @@ function reply(message) {
         getRandomIntegerBetween(0, mostSimilarFilteredDialogues.length - 1)
     ];
 
-    activeTopics = selectedDialogue.topicsToTrigger;
+    setState({
+        ...getState(),
+        activeTopics: selectedGreeting.topicsToTrigger,
+        activeFlags: removeArrayElements(
+            addArrayElements(
+                getState().activeFlags,
+                selectedGreeting.flagsToTrigger,
+            ),
+            selectedGreeting.flagsToRemove
+        ),
+        affectionPoints: getState().affectionPoints
+            += affectionPointsToIncrement,
+    });
+
 
     return replaceVariables(selectedDialogue.aikaReply);
 }
